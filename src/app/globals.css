@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-cfl-light text-cfl-dark min-h-screen;
+    overscroll-behavior-y: contain;
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-cfl-red text-white font-medium py-3 px-6 rounded-soft
+           transition-all duration-200 ease-out
+           hover:bg-opacity-90 hover:shadow-md
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-cfl-teal text-white font-medium py-3 px-6 rounded-soft
+           transition-all duration-200 ease-out
+           hover:bg-opacity-90 hover:shadow-md
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply border-2 border-cfl-dark/20 text-cfl-dark font-medium py-3 px-6 rounded-soft
+           transition-all duration-200 ease-out
+           hover:border-cfl-dark/40 hover:bg-cfl-dark/5
+           active:scale-[0.98];
+  }
+
+  .card {
+    @apply bg-white rounded-softer p-5 shadow-sm;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-soft border-2 border-gray-200
+           text-cfl-dark placeholder-gray-400
+           transition-all duration-200
+           focus:outline-none focus:border-cfl-teal focus:ring-2 focus:ring-cfl-teal/20;
+  }
+
+  .toggle-btn {
+    @apply flex-1 py-3 px-4 rounded-soft font-medium text-center
+           transition-all duration-200 ease-out
+           border-2 border-transparent;
+  }
+
+  .toggle-btn-inactive {
+    @apply bg-gray-100 text-gray-600 hover:bg-gray-200;
+  }
+
+  .toggle-btn-yes {
+    @apply bg-cfl-teal text-white border-cfl-teal;
+  }
+
+  .toggle-btn-no {
+    @apply bg-gray-200 text-gray-700 border-gray-300;
+  }
+
+  .sleep-btn {
+    @apply w-10 h-10 rounded-full font-medium
+           transition-all duration-200 ease-out;
+  }
+
+  .sleep-btn-inactive {
+    @apply bg-gray-100 text-gray-600 hover:bg-gray-200;
+  }
+
+  .sleep-btn-active {
+    @apply bg-cfl-teal text-white;
+  }
+
+  .streak-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full
+           bg-cfl-yellow/20 text-cfl-dark font-medium;
+  }
+}
+
+@layer utilities {
+  .text-subtle {
+    @apply text-gray-500;
+  }
+
+  .section-gap {
+    @apply space-y-4;
+  }
+
+  .page-padding {
+    @apply px-5 py-6;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes checkBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+.animate-check {
+  animation: checkBounce 0.3s ease-out;
+}
